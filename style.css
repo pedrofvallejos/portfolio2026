@@ -1,0 +1,665 @@
+/* --- ESTILO 8-BIT RETRO --- */
+
+/* 1. Importamos una fuente pixelada de Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+    /* Paleta de colores retro (inspirada en la NES/GameBoy) */
+    --color-bg: #202020; /* Fondo casi negro, como monitor viejo */
+    --color-text: #e0e0e0; /* Texto gris claro, no blanco puro */
+    --color-accent: #fcd23c; /* Amarillo "Moneda de Mario" */
+    --color-secondary: #ff3333; /* Rojo vibrante */
+    --color-section-bg: #2a2a2a; /* Fondo de sección ligeramente más claro */
+    --color-shadow: rgba(0, 0, 0, 0.7);
+    
+    /* Fuente pixelada principal */
+    --font-pixel: 'Press Start 2P', cursive;
+}
+
+/* Reset básico */
+* {
+    box-sizing: border-box;
+    /* Efecto de renderizado para forzar bordes nítidos en píxeles */
+    image-rendering: pixelated; 
+}
+
+body {
+    font-family: var(--font-pixel);
+    /* Las fuentes pixeladas suelen ser grandes, bajamos el tamaño base */
+    font-size: 12px; 
+    line-height: 1.8;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    margin: 0;
+    padding: 0;
+    /* Un ligero patrón de líneas de escaneo (opcional) */
+    background-image: linear-gradient(0deg, transparent 50%, rgba(0,0,0,0.1) 50%);
+    background-size: 100% 4px;
+}
+
+/* Efecto parpadeo CRT para títulos (opcional pero muy retro) */
+@keyframes flicker {
+    0% { opacity: 1; }
+    50% { opacity: 0.8; }
+    100% { opacity: 1; }
+}
+
+header {
+    text-align: center;
+    padding: 4rem 1rem;
+    background-color: transparent; /* Quitamos el fondo sólido */
+   
+}
+
+/* --- TÍTULO PRINCIPAL ESTILO 3D RETRO --- */
+h1 {
+    font-size: 3.5rem; /* Un poco más grande para que se note */
+    color: #fff; /* El color de la letra principal es blanco */
+    text-transform: uppercase; /* Todo en mayúsculas para un look más "arcadiano" */
+    letter-spacing: 2px; /* Separamos un poco las letras */
+    margin-bottom: 0.5rem;
+    
+    /* El truco del 3D: capas de sombras sólidas y pixeladas */
+   text-shadow: 
+        1px 1px 0 #000,
+        2px 2px 0 #000,
+        /* Capa Azul */
+        3px 3px 0 #00f,
+        4px 4px 0 #00f,
+        /* Capa Verde */
+        5px 5px 0 #0f0,
+        6px 6px 0 #0f0,
+        /* Capa Amarilla */
+        7px 7px 0 #ff0,
+        8px 8px 0 #ff0,
+        /* Capa Roja */
+        9px 9px 0 #f00,
+        10px 10px 0 #f00;
+        
+    /* Animación para que los colores se muevan levemente */
+    animation: coloresLocos 2s infinite linear;
+}
+
+/* Pequeño temblor retro para darle más vida */
+@keyframes coloresLocos {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(1px, 1px); }
+}
+header p {
+    margin: 1.5rem 0 0;
+    font-size: 10px;
+    color: var(--color-text);
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.container {
+    max-width: 800px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+}
+
+section {
+    background-color: var(--color-section-bg);
+    margin-bottom: 3rem;
+    padding: 2rem;
+    /* Bordes pixelados: Usamos box-shadow para simular grosor nítido */
+    box-shadow: 
+        0 4px 0 0 var(--color-shadow),
+        0 -4px 0 0 var(--color-shadow),
+        4px 0 0 0 var(--color-shadow),
+        -4px 0 0 0 var(--color-shadow);
+    border: none;
+}
+
+h2 {
+   
+    font-size: 1.2rem;
+     color: #fff; /* El color de la letra principal es blanco */
+    text-transform: uppercase; /* Todo en mayúsculas para un look más "arcadiano" */
+    letter-spacing: 2px; /* Separamos un poco las letras */
+    margin-bottom: 0.5rem;
+    
+    /* El truco del 3D: capas de sombras sólidas y pixeladas */
+   text-shadow: 
+        1px 1px 0 #000,
+        2px 2px 0 #000,
+        /* Capa Azul */
+        3px 3px 0 #00f,
+        4px 4px 0 #00f,
+        /* Capa Verde */
+        5px 5px 0 #0f0,
+        6px 6px 0 #0f0,
+        /* Capa Amarilla */
+        7px 7px 0 #ff0,
+        8px 8px 0 #ff0,
+        /* Capa Roja */
+        9px 9px 0 #f00,
+        10px 10px 0 #f00;
+        
+    /* Animación para que los colores se muevan levemente */
+    animation: coloresLocos 2s infinite linear;
+}
+
+/* Pequeño temblor retro para darle más vida */
+@keyframes coloresLocos {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(1px, 1px); }
+}
+#subtitulo{
+     font-size: 1rem;
+     color: #fff; /* El color de la letra principal es blanco */
+    text-transform: uppercase; /* Todo en mayúsculas para un look más "arcadiano" */
+    letter-spacing: 2px; /* Separamos un poco las letras */
+    margin-bottom: 0.5rem;
+    
+    /* El truco del 3D: capas de sombras sólidas y pixeladas */
+   text-shadow: 
+        1px 1px 0 #000,
+        2px 2px 0 #000,
+        /* Capa Azul */
+        3px 3px 0 #00f,
+        4px 4px 0 #00f,
+        /* Capa Verde */
+        5px 5px 0 #0f0,
+        6px 6px 0 #0f0,
+        /* Capa Amarilla */
+        7px 7px 0 #ff0,
+        8px 8px 0 #ff0,
+        /* Capa Roja */
+        9px 9px 0 #f00,
+        10px 10px 0 #f00;
+        
+    /* Animación para que los colores se muevan levemente */
+    animation: coloresLocos 2s infinite linear;
+}
+
+/* Pequeño temblor retro para darle más vida */
+@keyframes coloresLocos {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(1px, 1px); }
+}
+
+.project {
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px dashed #444;
+}
+
+.project:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.project h3 {
+    margin-top: 0;
+    color: var(--color-accent);
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+.project p {
+    font-size: 10px;
+    margin-bottom: 1.5rem;
+}
+
+.tags {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-top: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.tag {
+    background-color: #333;
+    color: var(--color-accent);
+    padding: 0.5rem 0.8rem;
+    font-size: 8px;
+    text-transform: uppercase;
+    /* Borde pixelado individual */
+    box-shadow: 
+        0 2px 0 0 var(--color-shadow),
+        0 -2px 0 0 var(--color-shadow),
+        2px 0 0 0 var(--color-shadow),
+        -2px 0 0 0 var(--color-shadow);
+}
+
+/* Botones estilo "Press Start" */
+a.btn {
+    display: inline-block;
+    padding: 0.8rem 1.2rem;
+    background-color: var(--color-secondary);
+    color: white;
+    text-decoration: none;
+    font-size: 10px;
+    text-transform: uppercase;
+    /* Efecto 3D pixelado (borde inferior más grueso) */
+    box-shadow: 
+        0 4px 0 0 #990000, 
+        0 -2px 0 0 var(--color-shadow),
+        2px 0 0 0 var(--color-shadow),
+        -2px 0 0 0 var(--color-shadow);
+    transition: none; /* Los 8 bits no tienen transiciones suaves */
+}
+
+a.btn:hover {
+    background-color: #ff5555;
+    /* Simula que se hunde al presionarlo */
+    transform: translateY(2px);
+    box-shadow: 
+        0 2px 0 0 #990000, 
+        0 -1px 0 0 var(--color-shadow),
+        1px 0 0 0 var(--color-shadow),
+        -1px 0 0 0 var(--color-shadow);
+}
+
+.link-contacto {
+    color: var(--color-accent);
+    text-decoration: none;
+    font-size: 10px;
+}
+
+.link-contacto:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+footer {
+    text-align: center;
+    padding: 3rem;
+    color: #666;
+    font-size: 8px;
+    text-transform: uppercase;
+    border-top: 4px dashed #444;
+}
+
+/* --- NUEVOS ESTILOS RETRO --- */
+
+/* Barras de habilidad */
+.skill-container {
+    margin-bottom: 1.5rem;
+}
+
+.skill-container p {
+    font-size: 10px;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.bar-border {
+    height: 20px;
+    background-color: #1a1a1a;
+    padding: 2px;
+    box-shadow: 
+        0 2px 0 0 var(--color-shadow),
+        0 -2px 0 0 var(--color-shadow),
+        2px 0 0 0 var(--color-shadow),
+        -2px 0 0 0 var(--color-shadow);
+}
+
+.bar-fill {
+    height: 100%;
+    background-color: var(--color-accent);
+    /* Efecto pixelado de carga */
+    background-image: linear-gradient(90deg, rgba(0,0,0,0.1) 50%, transparent 50%);
+    background-size: 8px 100%;
+}
+
+/* Botón de peligro */
+.btn-danger {
+    font-family: var(--font-pixel);
+    display: inline-block;
+    padding: 1rem 1.5rem;
+    background-color: #990000;
+    color: white;
+    font-size: 10px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 
+        0 4px 0 0 #550000, 
+        0 -2px 0 0 var(--color-shadow),
+        2px 0 0 0 var(--color-shadow),
+        -2px 0 0 0 var(--color-shadow);
+}
+
+.btn-danger:hover {
+    background-color: #ff3333;
+    transform: translateY(2px);
+    box-shadow: 
+        0 2px 0 0 #550000, 
+        0 -1px 0 0 var(--color-shadow),
+        1px 0 0 0 var(--color-shadow),
+        -1px 0 0 0 var(--color-shadow);
+}
+
+/* Efecto estática para la explosión */
+.static-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    background-image: linear-gradient(rgba(255,255,255,0.1) 50%, transparent 50%),
+                      linear-gradient(90deg, rgba(255,255,255,0.1) 50%, transparent 50%);
+    background-size: 4px 4px, 4px 4px;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    color: #ff3333;
+}
+/* --- ESTILOS MENÚ HAMBURGUESA 8-BIT --- */
+.nav-container {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 1000;
+}
+
+.pixel-menu-btn {
+    font-family: var(--font-pixel);
+    background-color: var(--color-secondary);
+    color: white;
+    border: none;
+    padding: 0.8rem 1rem;
+    font-size: 10px;
+    cursor: pointer;
+    box-shadow: 
+        0 4px 0 0 #990000, 
+        0 -2px 0 0 var(--color-shadow),
+        2px 0 0 0 var(--color-shadow),
+        -2px 0 0 0 var(--color-shadow);
+}
+
+.pixel-menu-btn:hover {
+    background-color: #ff5555;
+}
+
+#pixel-nav {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background-color: #1a1a1a;
+    padding: 1.5rem;
+    width: 200px;
+    box-shadow: 
+        0 4px 0 0 var(--color-shadow),
+        0 -4px 0 0 var(--color-shadow),
+        4px 0 0 0 var(--color-shadow),
+        -4px 0 0 0 var(--color-shadow);
+}
+
+/* Clases para mostrar/ocultar el menú */
+.pixel-nav-hidden {
+    display: none;
+}
+
+#pixel-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#pixel-nav ul li {
+    margin-bottom: 1.5rem;
+}
+
+#pixel-nav ul li:last-child {
+    margin-bottom: 0;
+}
+
+#pixel-nav ul li a {
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 10px;
+    display: block;
+    transition: color 0.1s;
+}
+
+#pixel-nav ul li a:hover {
+    color: var(--color-accent);
+}
+
+/* Suavizado de scroll para que no pegue el salto brusco */
+html {
+    scroll-behavior: smooth;
+}
+/* --- ANIMACIONES AVANZADAS DE 8-BIT --- */
+
+/* 🚀 EL COHETE DIAGONAL (Actualizado) */
+.pixel-rocket-container {
+    position: fixed;
+    /* Punto de partida: inferior izquierda, fuera de la pantalla */
+    bottom: -100px; 
+    left: -100px; 
+    width: 32px;
+    height: 32px;
+    z-index: 9999; /* Siempre arriba de todo */
+    opacity: 1;
+    /* Animación diagonal: se mueve, dura 15 segundos (un poco más lento), es lineal e infinita */
+    animation: volarDiagonalCss 15s linear infinite;
+}
+
+/* El dibujo del cohete se mantiene igual */
+.pixel-rocket-art {
+    width: 4px; /* Tamaño del píxel */
+    height: 4px;
+    background: transparent;
+    box-shadow:
+        /* Punta */
+        8px 0 #fff, 12px 0 #fff,
+        4px 4px #fff, 16px 4px #fff,
+        /* Cuerpo */
+        4px 8px #aaa, 8px 8px #fff, 12px 8px #fff, 16px 8px #aaa,
+        4px 12px #aaa, 8px 12px #fff, 12px 12px #fff, 16px 12px #aaa,
+        4px 16px #aaa, 8px 16px #333, 12px 16px #333, 16px 16px #aaa,
+        4px 20px #aaa, 8px 20px #fff, 12px 20px #fff, 16px 20px #aaa,
+        /* Aletas */
+        0 24px #900, 4px 24px #aaa, 8px 24px #fff, 12px 24px #fff, 16px 24px #aaa, 20px 24px #900,
+        0 28px #900, 20px 28px #900,
+        /* Fuego */
+        8px 32px #f90, 12px 32px #f90;
+}
+
+/* Definimos el despegue diagonal */
+@keyframes volarDiagonalCss {
+    0% { 
+        left: -100px; 
+        bottom: -100px; 
+    } /* Inicio: Abajo-Izquierda */
+    100% { 
+        left: 110%; 
+        bottom: 110%; 
+    } /* Fin: Arriba-Derecha (bien afuera) */
+}
+/* 🏃 EL TIPITO GRANDE EN CUERDA AMARILLA (Actualizado) */
+.character-rope-container-v2 {
+    position: fixed;
+    top: 0;
+    left: 40px; /* Un poco más separado para que entre el tipito grande */
+    height: 100vh;
+    z-index: 9998;
+    width: 60px; /* Más ancho para contener al tipito más grande */
+    pointer-events: none;
+}
+
+/* La Cuerda AMARILLA */
+.pixel-rope-v2 {
+    width: 6px; /* Cuerda un poco más gruesa */
+    height: 100%;
+    background-color: #ffd700; /* Oro/Amarillo vibrante */
+    margin: 0 auto;
+    /* Efecto de cuerda punteada retro amarillo/negro */
+    background-image: linear-gradient(#ffd700 50%, transparent 50%);
+    background-size: 100% 12px;
+}
+
+/* El Personaje GRANDE con COLORES NUEVOS (Actualizado) */
+.pixel-character-art {
+    position: absolute;
+    top: 0px; /* Manejado por JS */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px; /* Tamaño del píxel DOBLE */
+    height: 8px;
+    background: transparent;
+    box-shadow:
+        /* --- Mismo dibujo, colores actualizados (múltiplos de 8) --- */
+        
+        /* Cabeza NEGRA (#000) */
+        16px 0 #000, 24px 0 #000,
+        8px 8px #000, 32px 8px #000,
+        16px 16px #000, 24px 16px #000,
+        
+        /* Cuerpo - Remera ROJA (#d00) y detalles (#800 para sombra) */
+        16px 24px #d00, 24px 24px #d00,
+        8px 32px #d00, 16px 32px #800, 24px 32px #800, 32px 32px #d00,
+        16px 40px #d00, 24px 40px #d00,
+        
+        /* Piernas - Pantalones AZULES (#00d) */
+        8px 48px #00d, 32px 48px #00d,
+        8px 56px #00d, 32px 56px #00d;
+}
+/* --- EFECTOS ESPECIALES RETRO (ESTRELLAS + CRT) --- */
+
+/* 1. Fondo de Estrellas Pixeladas (se aplica al body) */
+body {
+    background-color: #000; /* Fondo negro base */
+    /* Creamos estrellas usando gradientes radiales pequeños */
+    background-image: 
+        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+        radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+    /* Tamaños y posiciones de las capas de estrellas */
+    background-size: 550px 550px, 350px 350px, 250px 250px;
+    background-position: 0 0, 40px 60px, 130px 270px;
+    /* Para que las estrellas no se muevan al scrollear */
+    background-attachment: fixed; 
+}
+
+/* 2. Efecto Pantalla CRT (TV Vieja - Scanlines) */
+body::before {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    /* Líneas horizontales finas */
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+    background-size: 100% 4px;
+    z-index: 10000; /* Por encima de todo */
+    pointer-events: none; /* No interrumpe los clics */
+    opacity: 0.15; /* Sutil */
+}
+
+ /*3. Caja de texto para el efecto typewriter */
+.retro-text-box {
+    border: 2px solid var(--color-shadow);
+    padding: 1.5rem;
+    background-color: rgba(0, 0, 0, 0.8); /* Fondo semi-transparente */
+       min-height: 200px;    /* Para que no salte al escribirse */
+     position: relative;
+    overflow: hidden;
+} 
+
+/* Cursor parpadeante */
+.retro-text-box::after {
+    content: "_";
+    animation: cursorParpadeo 1s infinite;
+    color: var(--color-accent);
+    font-weight: bold;
+}
+/* Fuerza bruta para evitar que los textos se vayan al costado */
+.texto-pixel-wrap, .retro-text-box, .maquina-escribir {
+    white-space: normal !important;      /* Permite saltos de línea normales */
+    word-break: break-word !important;   /* Corta la palabra si es demasiado larga */
+    overflow-wrap: break-word !important;/* Estándar moderno para cortar palabras */
+    max-width: 100% !important;          /* No puede medir más que su contenedor */
+    display: inline-block;               /* Ayuda al navegador a calcular el ancho */
+}
+
+/* Y para la caja de texto del Status por las dudas */
+.retro-text-box {
+    width: 100% !important;
+    box-sizing: border-box !important;   /* Asegura que el padding no la ensanche */
+}
+@keyframes cursorParpadeo {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+    /* --- TAMAÑO DE TEXTOS GENERALES (Para PC) --- */
+p {
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+}
+
+li {
+    font-size: 16px !important;
+    margin-bottom: 8px;
+}
+
+/* =======================================================
+   📱/📟 REGLAS PARA CELULARES Y TABLETS (Hasta 1024px)
+   ======================================================= */
+@media (max-width: 768px) {
+    
+    /* 1. OCULTAMOS EL TIPITO DE LA SOGA EN TABLETS Y CELUS */
+    .character-rope-container-v2 {
+        display: none !important;
+    }
+    
+    /* 2. Achicamos textos para que no rompan la pantalla */
+    header h1 {
+        font-size: 1.4rem !important; 
+    }
+
+    header p {
+        font-size: 8px !important;
+        margin-top: 1rem !important;
+    }
+
+    .container {
+        margin: 1.5rem auto !important;
+        padding: 0 0.8rem !important;
+    }
+
+    section {
+        padding: 1.5rem !important;
+        margin-bottom: 2rem !important;
+    }
+
+    h2 {
+        font-size: 1rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+
+    .project h3 {
+        font-size: 0.9rem !important;
+    }
+
+    p, li {
+        font-size: 12px !important; /* Texto un toque más chico en pantallas medianas/chicas */
+    }
+
+    /* 3. Acomodamos botones y etiquetas */
+    .tags {
+        gap: 0.5rem !important;
+    }
+
+    .tag {
+        font-size: 7px !important;
+        padding: 0.4rem 0.6rem !important;
+    }
+
+    a.btn {
+        display: block !important; /* Ocupa todo el ancho */
+        text-align: center !important;
+        font-size: 9px !important;
+        padding: 1rem !important;
+    }
+}
